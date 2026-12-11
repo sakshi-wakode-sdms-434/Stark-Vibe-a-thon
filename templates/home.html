@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AquaReserve — Fine Dining Reservations</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="home-page">
+  <header class="home-nav">
+    <a href="{{ url_for('index') }}" class="brand"><span></span> AquaReserve</a>
+    <nav>
+      <a href="#gallery">Gallery</a>
+      <a href="#about">About</a>
+      <a href="{{ url_for('login') }}" class="btn btn-primary btn-sm">Staff login</a>
+    </nav>
+  </header>
+
+  <section class="home-hero" style="background-image: url('{{ url_for('static', filename='img/hero-dining.jpg') }}');">
+    <div class="home-hero-overlay">
+      <p class="home-eyebrow">Coastal fine dining</p>
+      <h1>Reserve unforgettable evenings</h1>
+      <p class="home-lead">AquaReserve helps our team craft seamless table experiences — from intimate dinners to celebration nights.</p>
+      <div class="home-hero-actions">
+        <a href="{{ url_for('login') }}" class="btn btn-primary">Staff portal</a>
+        <a href="#gallery" class="btn btn-ghost">View our space</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="home-strip">
+    <div><strong>10</strong><span>Curated tables</span></div>
+    <div><strong>Teal</strong><span>Signature ambiance</span></div>
+    <div><strong>Live</strong><span>Availability view</span></div>
+  </section>
+
+  <section id="gallery" class="home-section">
+    <h2>Inside AquaReserve</h2>
+    <p class="section-lead">Warm lighting, fresh plates, and a calm host-led reservation flow.</p>
+    <div class="home-gallery">
+      <figure class="gallery-card gallery-wide">
+        <img src="{{ url_for('static', filename='img/gallery-interior.jpg') }}" alt="Elegant restaurant interior">
+        <figcaption>Main dining room</figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <img src="{{ url_for('static', filename='img/gallery-plated.jpg') }}" alt="Chef plated dish">
+        <figcaption>Seasonal tasting plates</figcaption>
+      </figure>
+      <figure class="gallery-card">
+        <img src="{{ url_for('static', filename='img/gallery-chef.jpg') }}" alt="Guests at bar seating">
+        <figcaption>Bar &amp; lounge seating</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="about" class="home-section home-about">
+    <div class="about-card">
+      <h2>For our hosting team</h2>
+      <p>Log in to manage reservations, assign tables, handle the waiting list, and keep every service smooth.</p>
+      <a href="{{ url_for('login') }}" class="btn btn-primary">Go to staff login</a>
+    </div>
+    <div class="about-card about-visual">
+      <img src="{{ url_for('static', filename='img/hero-dining.jpg') }}" alt="Restaurant atmosphere">
+    </div>
+  </section>
+
+  <footer class="home-footer">
+    <p>AquaReserve · Vibeathon demo · Staff-managed reservations</p>
+  </footer>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

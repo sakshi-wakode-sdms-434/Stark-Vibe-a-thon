@@ -6,7 +6,7 @@
   <title>Login — AquaReserve</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="login-bg">
   {% with messages = get_flashed_messages(with_categories=true) %}
   {% if messages %}
   <div class="flash-stack" style="max-width:420px;margin:1rem auto 0;">
@@ -36,6 +36,7 @@
         </div>
       </form>
       <p class="login-hint">Demo: <strong>admin</strong> / <strong>admin123</strong></p>
+      <a href="{{ url_for('index') }}" class="login-back">← Back to home</a>
     </div>
   </div>
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>

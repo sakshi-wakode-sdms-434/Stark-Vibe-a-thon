@@ -114,7 +114,12 @@ def validate_reservation_form(data, exclude_id=None):
 def index():
     if session.get("user_id"):
         return redirect(url_for("dashboard"))
-    return redirect(url_for("login"))
+    return render_template("home.html")
+
+
+@app.route("/home")
+def home():
+    return redirect(url_for("index"))
 
 
 @app.route("/login", methods=["GET", "POST"])

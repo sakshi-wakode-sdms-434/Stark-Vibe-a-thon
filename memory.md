@@ -2,7 +2,8 @@
 
 ## Repo
 - Git initialized at `c:\Users\stark\Desktop\vibeathon` (`.git` present, inside work tree).
-- Branch: `master` — AquaReserve Flask MVP pushed.
+- Branches: `master` and `main` (same code; Render uses `main`).
+- Deploy: gunicorn + `render.yaml`; SECRET_KEY env on Render.
 - Remote `origin`: `git@github.com:sakshi-wakode-sdms-434/Stark-Vibe-a-thon.git` (SSH).
 
 ## Prep (7/7)

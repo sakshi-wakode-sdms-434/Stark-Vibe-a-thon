@@ -6,10 +6,10 @@
   <title>{% block title %}AquaReserve{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
-<body>
+<body class="staff-app">
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand"><span></span> AquaReserve</div>
+      <a href="{{ url_for('dashboard') }}" class="brand"><span></span> AquaReserve</a>
       <nav class="nav-links">
         <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}active{% endif %}">Dashboard</a>
         <a href="{{ url_for('reservations_list') }}" class="{% if request.endpoint and 'reservation' in request.endpoint %}active{% endif %}">Reservations</a>
@@ -17,6 +17,7 @@
         <a href="{{ url_for('waiting_list') }}" class="{% if request.endpoint and 'waiting' in request.endpoint %}active{% endif %}">Waiting List</a>
         <a href="{{ url_for('customers') }}" class="{% if request.endpoint == 'customers' %}active{% endif %}">Customers</a>
         <a href="{{ url_for('reports') }}" class="{% if request.endpoint == 'reports' %}active{% endif %}">Reports</a>
+        <a href="{{ url_for('index') }}">Home</a>
         <a href="{{ url_for('logout') }}">Logout</a>
       </nav>
       {% if session.username %}
