@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}Waiting List — AquaReserve{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Waiting list</h1>
+  <form method="post" action="{{ url_for('waiting_add') }}" class="inline-form" data-validate style="margin-bottom:1.5rem;padding-bottom:1.5rem;border-bottom:1px solid var(--teal-100);">
+    <div class="form-group" style="flex:2;min-width:160px;">
+      <label for="customer_name">Guest name</label>
+      <input type="text" id="customer_name" name="customer_name" required data-required>
+      <span class="field-error"></span>
+    </div>
+    <div class="form-group">
+      <label for="phone">Phone</label>
+      <input type="tel" name="phone" required data-required>
+      <span class="field-error"></span>
+    </div>
+    <div class="form-group">
+      <label for="party_size">Party</label>
+      <input type="number" name="party_size" min="1" max="20" required data-required>
+      <span class="field-error"></span>
+    </div>
+    <div class="form-group" style="flex:2;">
+      <label for="notes">Notes</label>
+      <input type="text" name="notes" placeholder="Optional">
+    </div>
+    <button type="submit" class="btn btn-primary">Add to list</button>
+  </form>
+
+  {% if entries %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Guest</th>
+          <th>Phone</th>
+          <th>Party</th>
+          <th>Joined</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in entries %}
+        <tr>
+          <td>{{ e.customer_name }}</td>
+          <td>{{ e.phone }}</td>
+          <td>{{ e.party_size }}</td>
+          <td>{{ e.joined_at[:16] }}</td>
+          <td><span class="badge badge-{{ 'waiting' if e.status == 'waiting' else 'confirmed' }}">{{ e.status }}</span></td>
+          <td>
+            {% if e.status == 'waiting' %}
+            <form method="post" action="{{ url_for('waiting_seat', entry_id=e.id) }}" class="inline-form" style="margin:0;">
+              <select name="table_id" required class="btn-sm" style="padding:0.35rem;border-radius:8px;">
+                <option value="">Table…</option>
+                {% for t in tables %}
+                {% if t.capacity >= e.party_size %}
+                <option value="{{ t.id }}">{{ t.name }} ({{ t.capacity }})</option>
+                {% endif %}
+                {% endfor %}
+              </select>
+              <input type="date" name="reservation_date" value="{{ today if today is defined else '' }}" style="display:none" id="d-{{ e.id }}">
+              <input type="hidden" name="reservation_time" value="19:00">
+              <button type="submit" class="btn btn-primary btn-sm">Seat</button>
+            </form>
+            <form method="post" action="{{ url_for('waiting_cancel', entry_id=e.id) }}" style="display:inline;" data-confirm="Remove from waiting list?">
+              <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+            </form>
+            {% else %}
+            —
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>No one on the waiting list.</p>
+  {% endif %}
+</div>
+<script>
+  document.querySelectorAll('input[type="date"][style*="display:none"]').forEach(el => {
+    el.value = new Date().toISOString().slice(0, 10);
+  });
+</script>
+{% endblock %}

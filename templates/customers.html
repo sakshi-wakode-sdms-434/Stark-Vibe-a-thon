@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Customers — AquaReserve{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Customers</h1>
+  <p style="color:var(--teal-700);margin-top:0;">Guests aggregated from reservations.</p>
+  {% if customers %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Visits</th>
+          <th>Last visit</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in customers %}
+        <tr>
+          <td>{{ c.customer_name }}</td>
+          <td>{{ c.phone }}</td>
+          <td>{{ c.visits }}</td>
+          <td>{{ c.last_visit }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>No customer data yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

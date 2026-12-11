@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — AquaReserve{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="page-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p style="margin:0;color:var(--teal-700);">Today · {{ today }}</p>
+  </div>
+  <a href="{{ url_for('reservation_new') }}" class="btn btn-primary">+ New reservation</a>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-tile"><strong>{{ stats.today_reservations }}</strong><span>Confirmed today</span></div>
+    <div class="stat-tile"><strong>{{ stats.waiting }}</strong><span>On waiting list</span></div>
+    <div class="stat-tile"><strong>{{ stats.tables_active }}</strong><span>Active tables</span></div>
+    <div class="stat-tile"><strong>{{ stats.cancelled_today }}</strong><span>Cancelled today</span></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Upcoming reservations</h2>
+  {% if upcoming %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Guest</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Party</th>
+          <th>Table</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in upcoming %}
+        <tr>
+          <td>{{ r.customer_name }}</td>
+          <td>{{ r.reservation_date }}</td>
+          <td>{{ r.reservation_time }}</td>
+          <td>{{ r.party_size }}</td>
+          <td>{{ r.table_name or '—' }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>No upcoming reservations. <a href="{{ url_for('reservation_new') }}">Create one</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}

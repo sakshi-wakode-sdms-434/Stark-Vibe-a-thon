@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Reservations — AquaReserve{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="page-header">
+    <h1>Reservations</h1>
+    <a href="{{ url_for('reservation_new') }}" class="btn btn-primary">+ New reservation</a>
+  </div>
+  <div class="tabs">
+    <a href="{{ url_for('reservations_list', status='active') }}" class="{% if status_filter == 'active' %}active{% endif %}">Active</a>
+    <a href="{{ url_for('reservations_list', status='cancelled') }}" class="{% if status_filter == 'cancelled' %}active{% endif %}">Cancelled</a>
+    <a href="{{ url_for('reservations_list', status='all') }}" class="{% if status_filter == 'all' %}active{% endif %}">All</a>
+  </div>
+  {% if reservations %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Guest</th>
+          <th>Phone</th>
+          <th>Date</th>
+          <th>Time</th>
+          <th>Party</th>
+          <th>Table</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reservations %}
+        <tr>
+          <td>{{ r.customer_name }}</td>
+          <td>{{ r.phone }}</td>
+          <td>{{ r.reservation_date }}</td>
+          <td>{{ r.reservation_time }}</td>
+          <td>{{ r.party_size }}</td>
+          <td>{{ r.table_name or '—' }}</td>
+          <td>
+            <span class="badge badge-{{ 'cancelled' if r.status == 'cancelled' else 'confirmed' }}">{{ r.status }}</span>
+          </td>
+          <td>
+            {% if r.status != 'cancelled' %}
+            <a href="{{ url_for('reservation_edit', res_id=r.id) }}" class="btn btn-ghost btn-sm">Edit</a>
+            <form method="post" action="{{ url_for('reservation_cancel', res_id=r.id) }}" style="display:inline;" data-confirm="Cancel this reservation?">
+              <button type="submit" class="btn btn-danger btn-sm">Cancel</button>
+            </form>
+            {% else %}
+            —
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>No reservations found.</p>
+  {% endif %}
+</div>
+{% endblock %}

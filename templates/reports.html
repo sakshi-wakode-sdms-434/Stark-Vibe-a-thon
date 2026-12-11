@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Reports — AquaReserve{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Reports</h1>
+  <div class="stats-grid" style="margin-top:1rem;">
+    {% for row in by_status %}
+    <div class="stat-tile">
+      <strong>{{ row.c }}</strong>
+      <span>{{ row.status|capitalize }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+<div class="card">
+  <h2>Bookings by zone</h2>
+  {% if by_zone %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Zone</th><th>Active bookings</th></tr></thead>
+      <tbody>
+        {% for z in by_zone %}
+        <tr><td>{{ z.zone }}</td><td>{{ z.c }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p>No zone data.</p>
+  {% endif %}
+</div>
+<div class="card">
+  <h2>Top tables</h2>
+  {% if top_tables %}
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Table</th><th>Total bookings</th></tr></thead>
+      <tbody>
+        {% for t in top_tables %}
+        <tr><td>{{ t.name }}</td><td>{{ t.c }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

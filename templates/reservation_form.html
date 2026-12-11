@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ title }} — AquaReserve{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="page-header">
+    <h1>{{ title }}</h1>
+    <a href="{{ url_for('reservations_list') }}" class="btn btn-ghost">← Back</a>
+  </div>
+  <form method="post" data-validate>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="customer_name">Guest name</label>
+        <input type="text" id="customer_name" name="customer_name" required data-required maxlength="100"
+               value="{{ form_data.get('customer_name', '') }}">
+        <span class="field-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" required data-required
+               value="{{ form_data.get('phone', '') }}">
+        <span class="field-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="party_size">Party size</label>
+        <input type="number" id="party_size" name="party_size" min="1" max="20" required data-required
+               value="{{ form_data.get('party_size', '') }}">
+        <span class="field-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="reservation_date">Date</label>
+        <input type="date" id="reservation_date" name="reservation_date" required data-required
+               value="{{ form_data.get('reservation_date', '') }}">
+        <span class="field-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="reservation_time">Time</label>
+        <input type="time" id="reservation_time" name="reservation_time" required data-required
+               value="{{ form_data.get('reservation_time', '') }}">
+        <span class="field-error"></span>
+      </div>
+      <div class="form-group">
+        <label for="table_id">Table (optional)</label>
+        <select id="table_id" name="table_id">
+          <option value="">— Unassigned —</option>
+          {% for t in tables %}
+          <option value="{{ t.id }}" {% if form_data.get('table_id') == t.id %}selected{% endif %}>
+            {{ t.name }} · {{ t.zone }} · seats {{ t.capacity }}
+          </option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+    <div class="form-group" style="margin-top:1rem;">
+      <label for="notes">Notes</label>
+      <textarea id="notes" name="notes" rows="3">{{ form_data.get('notes', '') }}</textarea>
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Save reservation</button>
+      <a href="{{ url_for('reservations_list') }}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
