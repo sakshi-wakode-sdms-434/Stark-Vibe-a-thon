@@ -1,3 +1,4 @@
+import os
 import re
 from datetime import date, datetime
 from functools import wraps
@@ -17,7 +18,9 @@ from werkzeug.security import check_password_hash
 from database import get_db, init_db, table_is_available
 
 app = Flask(__name__)
-app.secret_key = "stark-vibeathon-dev-change-in-production"
+app.secret_key = os.environ.get("SECRET_KEY", "stark-vibeathon-dev-change-in-production")
+
+init_db()
 
 
 def login_required(f):
@@ -540,5 +543,5 @@ def reports():
 
 
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=True, host="127.0.0.1", port=5000)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(debug=True, host="127.0.0.1", port=port)
